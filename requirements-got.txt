@@ -1,4 +1,4 @@
-# Additional dependencies for native GOT-OCR 2.0 inference
+# Additional dependencies for native GOT-OCR 2.0 inference in AnyExtrator
 -r requirements.txt
 
 torch>=2.0.0

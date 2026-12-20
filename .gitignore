@@ -173,11 +173,19 @@ cython_debug/
 # PyPI configuration file
 .pypirc
 
-# PDXTRACT runtime files
+# AnyExtrator runtime files
+anyextrator_session.log
 aiocr_session.log
 pdxtract_session.log
+docxtract_session.log
 *.jsonl.tmp
+.anyextrator_cache/
 output/*.json
 output/*.csv
 output/*.txt
+output/*.jsonl
+output/*.ndjson
+output/*.db
+output/*.db-shm
+output/*.db-wal
 !output/.gitkeep

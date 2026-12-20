@@ -1,11 +1,18 @@
-# Base dependencies for PDXTRACT (lightweight install)
+# Base dependencies for AnyExtrator (lightweight install)
 PyMuPDF>=1.24.0
 Pillow>=10.0.0
-ollama>=0.3.0
 requests>=2.31.0
 pydantic>=2.0.0
 rich>=13.0.0
-tqdm>=4.66.0
+
+# All LLM/OCR providers (Ollama, llama.cpp, LM Studio, vLLM, LocalAI, OpenAI,
+# Anthropic, Gemini, Mistral, Groq, DeepSeek, OpenRouter, Together, xAI) are
+# implemented over plain HTTP with `requests` — no provider SDKs required.
+
+# Optional: 7z / rar archive support
+# pip install py7zr rarfile
 
 # Optional: native GOT-OCR 2.0 support
 # Install with: pip install -r requirements-got.txt
+
+# Optional: offline Tesseract OCR (install the OS package, e.g. apt install tesseract-ocr)

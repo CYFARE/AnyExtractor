@@ -3,37 +3,47 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pdxtract"
-version = "2.0.0"
-description = "Professional PDF extractor powered by OCR + deterministic regex."
+name = "anyextrator"
+version = "1.0.0"
+description = "AnyExtrator — Extract From Any Document Type. Universal, privacy-first document intelligence and PII extraction with deterministic regex, local OCR, and local or cloud LLM platforms."
 readme = "README.md"
 license = {text = "GPL-2.0-only"}
 requires-python = ">=3.10"
 authors = [
     {name = "Cyfare"}
 ]
-keywords = ["pdf", "ocr", "extraction", "email", "got-ocr", "ollama", "llama.cpp"]
+keywords = [
+    "pii", "privacy", "ocr", "extraction", "documents", "archives", "pdf",
+    "docx", "xlsx", "pptx", "llm", "ollama", "llama.cpp", "vllm", "lmstudio",
+    "openai", "anthropic", "gemini", "enterprise", "document-intelligence",
+]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Image Recognition",
+    "Topic :: Security",
+    "Topic :: Text Processing :: General",
 ]
 dependencies = [
     "PyMuPDF>=1.24.0",
     "Pillow>=10.0.0",
-    "ollama>=0.3.0",
     "requests>=2.31.0",
     "pydantic>=2.0.0",
     "rich>=13.0.0",
-    "tqdm>=4.66.0",
 ]
 
 [project.optional-dependencies]
+archives = [
+    "py7zr>=0.21.0",
+    "rarfile>=4.1",
+]
 got = [
     "torch>=2.0.0",
     "torchvision>=0.15.0",
@@ -50,10 +60,13 @@ dev = [
 ]
 
 [project.scripts]
-pdxtract = "pdxtract.cli:main"
+anyextrator = "anyextrator.cli:main"
 
-[tool.setuptools]
-packages = ["pdxtract"]
+[tool.setuptools.packages.find]
+include = ["anyextrator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
